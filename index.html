@@ -10,6 +10,7 @@
         <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
         <link rel="stylesheet" href="css/qgis2web.css">
         <link rel="stylesheet" href="css/fontawesome-all.min.css">
+        <link rel="stylesheet" href="css/leaflet-search.css">
         <link rel="stylesheet" href="css/leaflet.photon.css">
         <link rel="stylesheet" href="./custom_code/custom.css">
         <style>
@@ -37,14 +38,15 @@
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
-        <script src="data/KecamatanKalibagor_1.js"></script>
-        <script src="data/PointDesa_fix_2.js"></script>
-        <script src="data/JalanDesa_fix_3.js"></script>
-        <script src="data/BangunanDesa_fix_4.js"></script>
-        <script src="data/DesaKalibagor_5.js"></script>
-        <script src="data/DesaKarangdadap_6.js"></script>
-        <script src="data/DesaPajerukan_7.js"></script>
-        <script src="data/DesaWlaharWetan_8.js"></script>
+        <script src="js/leaflet-search.js"></script>
+        <script src="data/PointDesa_fix_1.js"></script>
+        <script src="data/JalanDesa_fix_2.js"></script>
+        <script src="data/BangunanDesa_fix_3.js"></script>
+        <script src="data/DesaKalibagor_4.js"></script>
+        <script src="data/DesaKarangdadap_5.js"></script>
+        <script src="data/DesaPajerukan_6.js"></script>
+        <script src="data/DesaWlaharWetan_7.js"></script>
+        <script src="data/Kecamatan_Kalibagor_8.js"></script>
         <script src="data/DesaSuro_9.js"></script>
         <script src="data/DesaKalisograWetan_10.js"></script>
         <script src="data/DesaSrowot_11.js"></script>
@@ -68,10 +70,16 @@
         <script src="data/PolygonBangunanRekreasi_29.js"></script>
         <script src="data/PolygonBangunanPendidikan_30.js"></script>
         <script src="data/PolygonTPU_31.js"></script>
+        <script src="data/Merged_32.js"></script>
         <script>
+        var highlightLayer;
+        function highlightFeature(e) {
+            highlightLayer = e.target;
+            highlightLayer.openPopup();
+        }
         var map = L.map('map', {
-            zoomControl:false, maxZoom:20, minZoom:12
-        }).fitBounds([[-7.526502134428366,109.21149628482644],[-7.430635359720872,109.42981107631942]]);
+            zoomControl:false, maxZoom:28, minZoom:1
+        }).fitBounds([[-7.523486641250457,109.22588164260446],[-7.4446168084482895,109.4054897618494]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -159,91 +167,24 @@
             pane: 'pane_GoogleMaps_0',
             opacity: 1.0,
             attribution: '',
-            minZoom: 12,
-            maxZoom: 20,
+            minZoom: 1,
+            maxZoom: 28,
         });
         layer_GoogleMaps_0;
         map.addLayer(layer_GoogleMaps_0);
-        function pop_KecamatanKalibagor_1(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['GID_0'] !== null ? autolinker.link(String(feature.properties['GID_0']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['COUNTRY'] !== null ? autolinker.link(String(feature.properties['COUNTRY']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['GID_1'] !== null ? autolinker.link(String(feature.properties['GID_1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['NAME_1'] !== null ? autolinker.link(String(feature.properties['NAME_1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['GID_2'] !== null ? autolinker.link(String(feature.properties['GID_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['NAME_2'] !== null ? autolinker.link(String(feature.properties['NAME_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['GID_3'] !== null ? autolinker.link(String(feature.properties['GID_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['NAME_3'] !== null ? autolinker.link(String(feature.properties['NAME_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['NAME_4'] !== null ? autolinker.link(String(feature.properties['NAME_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['VARNAME_4'] !== null ? autolinker.link(String(feature.properties['VARNAME_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['TYPE_4'] !== null ? autolinker.link(String(feature.properties['TYPE_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['ENGTYPE_4'] !== null ? autolinker.link(String(feature.properties['ENGTYPE_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['CC_4'] !== null ? autolinker.link(String(feature.properties['CC_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_KecamatanKalibagor_1_0() {
-            return {
-                pane: 'pane_KecamatanKalibagor_1',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-        }
-        map.createPane('pane_KecamatanKalibagor_1');
-        map.getPane('pane_KecamatanKalibagor_1').style.zIndex = 401;
-        map.getPane('pane_KecamatanKalibagor_1').style['mix-blend-mode'] = 'normal';
-        var layer_KecamatanKalibagor_1 = new L.geoJson(json_KecamatanKalibagor_1, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_KecamatanKalibagor_1',
-            layerName: 'layer_KecamatanKalibagor_1',
-            pane: 'pane_KecamatanKalibagor_1',
-            onEachFeature: pop_KecamatanKalibagor_1,
-            style: style_KecamatanKalibagor_1_0,
-        });
-        bounds_group.addLayer(layer_KecamatanKalibagor_1);
-        map.addLayer(layer_KecamatanKalibagor_1);
-        function pop_PointDesa_fix_2(feature, layer) {
+        function pop_PointDesa_fix_1(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -325,9 +266,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_PointDesa_fix_2_0() {
+        function style_PointDesa_fix_1_0() {
             return {
-                pane: 'pane_PointDesa_fix_2',
+                pane: 'pane_PointDesa_fix_1',
                 radius: 4.0,
                 opacity: 1,
                 color: 'rgba(255,255,255,1.0)',
@@ -341,27 +282,39 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_PointDesa_fix_2');
-        map.getPane('pane_PointDesa_fix_2').style.zIndex = 402;
-        map.getPane('pane_PointDesa_fix_2').style['mix-blend-mode'] = 'normal';
-        var layer_PointDesa_fix_2 = new L.geoJson(json_PointDesa_fix_2, {
+        map.createPane('pane_PointDesa_fix_1');
+        map.getPane('pane_PointDesa_fix_1').style.zIndex = 401;
+        map.getPane('pane_PointDesa_fix_1').style['mix-blend-mode'] = 'normal';
+        var layer_PointDesa_fix_1 = new L.geoJson(json_PointDesa_fix_1, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_PointDesa_fix_2',
-            layerName: 'layer_PointDesa_fix_2',
-            pane: 'pane_PointDesa_fix_2',
-            onEachFeature: pop_PointDesa_fix_2,
+            dataVar: 'json_PointDesa_fix_1',
+            layerName: 'layer_PointDesa_fix_1',
+            pane: 'pane_PointDesa_fix_1',
+            onEachFeature: pop_PointDesa_fix_1,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_PointDesa_fix_2_0(feature));
+                return L.circleMarker(latlng, style_PointDesa_fix_1_0(feature));
             },
         });
-        bounds_group.addLayer(layer_PointDesa_fix_2);
-        map.addLayer(layer_PointDesa_fix_2);
-        function pop_JalanDesa_fix_3(feature, layer) {
+        bounds_group.addLayer(layer_PointDesa_fix_1);
+        map.addLayer(layer_PointDesa_fix_1);
+        function pop_JalanDesa_fix_2(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -443,9 +396,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_JalanDesa_fix_3_0() {
+        function style_JalanDesa_fix_2_0() {
             return {
-                pane: 'pane_JalanDesa_fix_3',
+                pane: 'pane_JalanDesa_fix_2',
                 opacity: 1,
                 color: 'rgba(190,178,151,1.0)',
                 dashArray: '',
@@ -456,21 +409,33 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_JalanDesa_fix_3');
-        map.getPane('pane_JalanDesa_fix_3').style.zIndex = 403;
-        map.getPane('pane_JalanDesa_fix_3').style['mix-blend-mode'] = 'normal';
-        var layer_JalanDesa_fix_3 = new L.geoJson(json_JalanDesa_fix_3, {
+        map.createPane('pane_JalanDesa_fix_2');
+        map.getPane('pane_JalanDesa_fix_2').style.zIndex = 402;
+        map.getPane('pane_JalanDesa_fix_2').style['mix-blend-mode'] = 'normal';
+        var layer_JalanDesa_fix_2 = new L.geoJson(json_JalanDesa_fix_2, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_JalanDesa_fix_3',
-            layerName: 'layer_JalanDesa_fix_3',
-            pane: 'pane_JalanDesa_fix_3',
-            onEachFeature: pop_JalanDesa_fix_3,
-            style: style_JalanDesa_fix_3_0,
+            dataVar: 'json_JalanDesa_fix_2',
+            layerName: 'layer_JalanDesa_fix_2',
+            pane: 'pane_JalanDesa_fix_2',
+            onEachFeature: pop_JalanDesa_fix_2,
+            style: style_JalanDesa_fix_2_0,
         });
-        bounds_group.addLayer(layer_JalanDesa_fix_3);
-        map.addLayer(layer_JalanDesa_fix_3);
-        function pop_BangunanDesa_fix_4(feature, layer) {
+        bounds_group.addLayer(layer_JalanDesa_fix_2);
+        map.addLayer(layer_JalanDesa_fix_2);
+        function pop_BangunanDesa_fix_3(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -561,9 +526,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_BangunanDesa_fix_4_0() {
+        function style_BangunanDesa_fix_3_0() {
             return {
-                pane: 'pane_BangunanDesa_fix_4',
+                pane: 'pane_BangunanDesa_fix_3',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -576,21 +541,33 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_BangunanDesa_fix_4');
-        map.getPane('pane_BangunanDesa_fix_4').style.zIndex = 404;
-        map.getPane('pane_BangunanDesa_fix_4').style['mix-blend-mode'] = 'normal';
-        var layer_BangunanDesa_fix_4 = new L.geoJson(json_BangunanDesa_fix_4, {
+        map.createPane('pane_BangunanDesa_fix_3');
+        map.getPane('pane_BangunanDesa_fix_3').style.zIndex = 403;
+        map.getPane('pane_BangunanDesa_fix_3').style['mix-blend-mode'] = 'normal';
+        var layer_BangunanDesa_fix_3 = new L.geoJson(json_BangunanDesa_fix_3, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_BangunanDesa_fix_4',
-            layerName: 'layer_BangunanDesa_fix_4',
-            pane: 'pane_BangunanDesa_fix_4',
-            onEachFeature: pop_BangunanDesa_fix_4,
-            style: style_BangunanDesa_fix_4_0,
+            dataVar: 'json_BangunanDesa_fix_3',
+            layerName: 'layer_BangunanDesa_fix_3',
+            pane: 'pane_BangunanDesa_fix_3',
+            onEachFeature: pop_BangunanDesa_fix_3,
+            style: style_BangunanDesa_fix_3_0,
         });
-        bounds_group.addLayer(layer_BangunanDesa_fix_4);
-        map.addLayer(layer_BangunanDesa_fix_4);
-        function pop_DesaKalibagor_5(feature, layer) {
+        bounds_group.addLayer(layer_BangunanDesa_fix_3);
+        map.addLayer(layer_BangunanDesa_fix_3);
+        function pop_DesaKalibagor_4(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -635,10 +612,12 @@
                         <td colspan="2">' + (feature.properties['CC_4'] !== null ? autolinker.link(String(feature.properties['CC_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Jml_Pnddk'] !== null ? autolinker.link(String(feature.properties['Jml_Pnddk']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Jml_Pnddk</th>\
+                        <td>' + (feature.properties['Jml_Pnddk'] !== null ? autolinker.link(String(feature.properties['Jml_Pnddk']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Luas_Wil'] !== null ? autolinker.link(String(feature.properties['Luas_Wil']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Luas_Wil</th>\
+                        <td>' + (feature.properties['Luas_Wil'] !== null ? autolinker.link(String(feature.properties['Luas_Wil']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -648,9 +627,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_DesaKalibagor_5_0() {
+        function style_DesaKalibagor_4_0() {
             return {
-                pane: 'pane_DesaKalibagor_5',
+                pane: 'pane_DesaKalibagor_4',
                 opacity: 1,
                 color: 'rgba(227,26,28,1.0)',
                 dashArray: '',
@@ -661,21 +640,33 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_DesaKalibagor_5');
-        map.getPane('pane_DesaKalibagor_5').style.zIndex = 405;
-        map.getPane('pane_DesaKalibagor_5').style['mix-blend-mode'] = 'normal';
-        var layer_DesaKalibagor_5 = new L.geoJson(json_DesaKalibagor_5, {
+        map.createPane('pane_DesaKalibagor_4');
+        map.getPane('pane_DesaKalibagor_4').style.zIndex = 404;
+        map.getPane('pane_DesaKalibagor_4').style['mix-blend-mode'] = 'normal';
+        var layer_DesaKalibagor_4 = new L.geoJson(json_DesaKalibagor_4, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_DesaKalibagor_5',
-            layerName: 'layer_DesaKalibagor_5',
-            pane: 'pane_DesaKalibagor_5',
-            onEachFeature: pop_DesaKalibagor_5,
-            style: style_DesaKalibagor_5_0,
+            dataVar: 'json_DesaKalibagor_4',
+            layerName: 'layer_DesaKalibagor_4',
+            pane: 'pane_DesaKalibagor_4',
+            onEachFeature: pop_DesaKalibagor_4,
+            style: style_DesaKalibagor_4_0,
         });
-        bounds_group.addLayer(layer_DesaKalibagor_5);
-        map.addLayer(layer_DesaKalibagor_5);
-        function pop_DesaKarangdadap_6(feature, layer) {
+        bounds_group.addLayer(layer_DesaKalibagor_4);
+        map.addLayer(layer_DesaKalibagor_4);
+        function pop_DesaKarangdadap_5(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -720,10 +711,12 @@
                         <td colspan="2">' + (feature.properties['CC_4'] !== null ? autolinker.link(String(feature.properties['CC_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Jml_Pnddk'] !== null ? autolinker.link(String(feature.properties['Jml_Pnddk']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Jml_Pnddk</th>\
+                        <td>' + (feature.properties['Jml_Pnddk'] !== null ? autolinker.link(String(feature.properties['Jml_Pnddk']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Luas_wil'] !== null ? autolinker.link(String(feature.properties['Luas_wil']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Luas_wil</th>\
+                        <td>' + (feature.properties['Luas_wil'] !== null ? autolinker.link(String(feature.properties['Luas_wil']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -733,9 +726,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_DesaKarangdadap_6_0() {
+        function style_DesaKarangdadap_5_0() {
             return {
-                pane: 'pane_DesaKarangdadap_6',
+                pane: 'pane_DesaKarangdadap_5',
                 opacity: 1,
                 color: 'rgba(211,12,38,1.0)',
                 dashArray: '',
@@ -746,21 +739,33 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_DesaKarangdadap_6');
-        map.getPane('pane_DesaKarangdadap_6').style.zIndex = 406;
-        map.getPane('pane_DesaKarangdadap_6').style['mix-blend-mode'] = 'normal';
-        var layer_DesaKarangdadap_6 = new L.geoJson(json_DesaKarangdadap_6, {
+        map.createPane('pane_DesaKarangdadap_5');
+        map.getPane('pane_DesaKarangdadap_5').style.zIndex = 405;
+        map.getPane('pane_DesaKarangdadap_5').style['mix-blend-mode'] = 'normal';
+        var layer_DesaKarangdadap_5 = new L.geoJson(json_DesaKarangdadap_5, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_DesaKarangdadap_6',
-            layerName: 'layer_DesaKarangdadap_6',
-            pane: 'pane_DesaKarangdadap_6',
-            onEachFeature: pop_DesaKarangdadap_6,
-            style: style_DesaKarangdadap_6_0,
+            dataVar: 'json_DesaKarangdadap_5',
+            layerName: 'layer_DesaKarangdadap_5',
+            pane: 'pane_DesaKarangdadap_5',
+            onEachFeature: pop_DesaKarangdadap_5,
+            style: style_DesaKarangdadap_5_0,
         });
-        bounds_group.addLayer(layer_DesaKarangdadap_6);
-        map.addLayer(layer_DesaKarangdadap_6);
-        function pop_DesaPajerukan_7(feature, layer) {
+        bounds_group.addLayer(layer_DesaKarangdadap_5);
+        map.addLayer(layer_DesaKarangdadap_5);
+        function pop_DesaPajerukan_6(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -805,10 +810,12 @@
                         <td colspan="2">' + (feature.properties['CC_4'] !== null ? autolinker.link(String(feature.properties['CC_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Jml_Pnddk'] !== null ? autolinker.link(String(feature.properties['Jml_Pnddk']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Jml_Pnddk</th>\
+                        <td>' + (feature.properties['Jml_Pnddk'] !== null ? autolinker.link(String(feature.properties['Jml_Pnddk']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Luas_Wil'] !== null ? autolinker.link(String(feature.properties['Luas_Wil']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Luas_Wil</th>\
+                        <td>' + (feature.properties['Luas_Wil'] !== null ? autolinker.link(String(feature.properties['Luas_Wil']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -818,9 +825,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_DesaPajerukan_7_0() {
+        function style_DesaPajerukan_6_0() {
             return {
-                pane: 'pane_DesaPajerukan_7',
+                pane: 'pane_DesaPajerukan_6',
                 opacity: 1,
                 color: 'rgba(227,26,28,1.0)',
                 dashArray: '',
@@ -831,21 +838,33 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_DesaPajerukan_7');
-        map.getPane('pane_DesaPajerukan_7').style.zIndex = 407;
-        map.getPane('pane_DesaPajerukan_7').style['mix-blend-mode'] = 'normal';
-        var layer_DesaPajerukan_7 = new L.geoJson(json_DesaPajerukan_7, {
+        map.createPane('pane_DesaPajerukan_6');
+        map.getPane('pane_DesaPajerukan_6').style.zIndex = 406;
+        map.getPane('pane_DesaPajerukan_6').style['mix-blend-mode'] = 'normal';
+        var layer_DesaPajerukan_6 = new L.geoJson(json_DesaPajerukan_6, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_DesaPajerukan_7',
-            layerName: 'layer_DesaPajerukan_7',
-            pane: 'pane_DesaPajerukan_7',
-            onEachFeature: pop_DesaPajerukan_7,
-            style: style_DesaPajerukan_7_0,
+            dataVar: 'json_DesaPajerukan_6',
+            layerName: 'layer_DesaPajerukan_6',
+            pane: 'pane_DesaPajerukan_6',
+            onEachFeature: pop_DesaPajerukan_6,
+            style: style_DesaPajerukan_6_0,
         });
-        bounds_group.addLayer(layer_DesaPajerukan_7);
-        map.addLayer(layer_DesaPajerukan_7);
-        function pop_DesaWlaharWetan_8(feature, layer) {
+        bounds_group.addLayer(layer_DesaPajerukan_6);
+        map.addLayer(layer_DesaPajerukan_6);
+        function pop_DesaWlaharWetan_7(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -897,9 +916,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_DesaWlaharWetan_8_0() {
+        function style_DesaWlaharWetan_7_0() {
             return {
-                pane: 'pane_DesaWlaharWetan_8',
+                pane: 'pane_DesaWlaharWetan_7',
                 stroke: false, 
                 fill: true,
                 fillOpacity: 1,
@@ -907,27 +926,282 @@
                 interactive: true,
             }
         }
-        function style_DesaWlaharWetan_8_1() {
+        function style_DesaWlaharWetan_7_1() {
             return {
-                pane: 'pane_DesaWlaharWetan_8',
+                pane: 'pane_DesaWlaharWetan_7',
                 interactive: true,
             }
         }
-        map.createPane('pane_DesaWlaharWetan_8');
-        map.getPane('pane_DesaWlaharWetan_8').style.zIndex = 408;
-        map.getPane('pane_DesaWlaharWetan_8').style['mix-blend-mode'] = 'normal';
-        var layer_DesaWlaharWetan_8 = new L.geoJson.multiStyle(json_DesaWlaharWetan_8, {
+        map.createPane('pane_DesaWlaharWetan_7');
+        map.getPane('pane_DesaWlaharWetan_7').style.zIndex = 407;
+        map.getPane('pane_DesaWlaharWetan_7').style['mix-blend-mode'] = 'normal';
+        var layer_DesaWlaharWetan_7 = new L.geoJson.multiStyle(json_DesaWlaharWetan_7, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_DesaWlaharWetan_8',
-            layerName: 'layer_DesaWlaharWetan_8',
-            pane: 'pane_DesaWlaharWetan_8',
-            onEachFeature: pop_DesaWlaharWetan_8,
-            styles: [style_DesaWlaharWetan_8_0,style_DesaWlaharWetan_8_1,]
+            dataVar: 'json_DesaWlaharWetan_7',
+            layerName: 'layer_DesaWlaharWetan_7',
+            pane: 'pane_DesaWlaharWetan_7',
+            onEachFeature: pop_DesaWlaharWetan_7,
+            styles: [style_DesaWlaharWetan_7_0,style_DesaWlaharWetan_7_1,]
         });
-        bounds_group.addLayer(layer_DesaWlaharWetan_8);
-        map.addLayer(layer_DesaWlaharWetan_8);
+        bounds_group.addLayer(layer_DesaWlaharWetan_7);
+        map.addLayer(layer_DesaWlaharWetan_7);
+        function pop_Kecamatan_Kalibagor_8(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['GID_0'] !== null ? autolinker.link(String(feature.properties['GID_0']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['COUNTRY'] !== null ? autolinker.link(String(feature.properties['COUNTRY']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['GID_1'] !== null ? autolinker.link(String(feature.properties['GID_1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAME_1'] !== null ? autolinker.link(String(feature.properties['NAME_1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['GID_2'] !== null ? autolinker.link(String(feature.properties['GID_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">NAME_2</th>\
+                        <td>' + (feature.properties['NAME_2'] !== null ? autolinker.link(String(feature.properties['NAME_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['GID_3'] !== null ? autolinker.link(String(feature.properties['GID_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAME_3'] !== null ? autolinker.link(String(feature.properties['NAME_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">NAME_4</th>\
+                        <td>' + (feature.properties['NAME_4'] !== null ? autolinker.link(String(feature.properties['NAME_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['VARNAME_4'] !== null ? autolinker.link(String(feature.properties['VARNAME_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['TYPE_4'] !== null ? autolinker.link(String(feature.properties['TYPE_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ENGTYPE_4'] !== null ? autolinker.link(String(feature.properties['ENGTYPE_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['CC_4'] !== null ? autolinker.link(String(feature.properties['CC_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Kecamatan_Kalibagor_8_0(feature) {
+            switch(String(feature.properties['NAME_4'])) {
+                case 'Kalibagor':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(227,26,28,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Kalicupak Kidul':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Kalicupak Lor':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Kaliori':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Kalisogra Wetan':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Karangdadap':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(227,26,28,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Pajerukan':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(227,26,28,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Pekaja':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Petir':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(227,26,28,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Srowot':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Suro':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+                case 'Wlahar Wetan':
+                    return {
+                pane: 'pane_Kecamatan_Kalibagor_8',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Kecamatan_Kalibagor_8');
+        map.getPane('pane_Kecamatan_Kalibagor_8').style.zIndex = 408;
+        map.getPane('pane_Kecamatan_Kalibagor_8').style['mix-blend-mode'] = 'normal';
+        var layer_Kecamatan_Kalibagor_8 = new L.geoJson(json_Kecamatan_Kalibagor_8, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Kecamatan_Kalibagor_8',
+            layerName: 'layer_Kecamatan_Kalibagor_8',
+            pane: 'pane_Kecamatan_Kalibagor_8',
+            onEachFeature: pop_Kecamatan_Kalibagor_8,
+            style: style_Kecamatan_Kalibagor_8_0,
+        });
+        bounds_group.addLayer(layer_Kecamatan_Kalibagor_8);
+        map.addLayer(layer_Kecamatan_Kalibagor_8);
         function pop_DesaSuro_9(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1009,6 +1283,18 @@
         bounds_group.addLayer(layer_DesaSuro_9);
         map.addLayer(layer_DesaSuro_9);
         function pop_DesaKalisograWetan_10(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1090,6 +1376,18 @@
         bounds_group.addLayer(layer_DesaKalisograWetan_10);
         map.addLayer(layer_DesaKalisograWetan_10);
         function pop_DesaSrowot_11(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1171,6 +1469,18 @@
         bounds_group.addLayer(layer_DesaSrowot_11);
         map.addLayer(layer_DesaSrowot_11);
         function pop_DesaPekaja_12(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1252,6 +1562,18 @@
         bounds_group.addLayer(layer_DesaPekaja_12);
         map.addLayer(layer_DesaPekaja_12);
         function pop_DesaKaliori_13(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1328,6 +1650,18 @@
         bounds_group.addLayer(layer_DesaKaliori_13);
         map.addLayer(layer_DesaKaliori_13);
         function pop_DesaKalicupakKidul_14(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1409,6 +1743,18 @@
         bounds_group.addLayer(layer_DesaKalicupakKidul_14);
         map.addLayer(layer_DesaKalicupakKidul_14);
         function pop_DesaKalicupakLor_15(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1485,6 +1831,18 @@
         bounds_group.addLayer(layer_DesaKalicupakLor_15);
         map.addLayer(layer_DesaKalicupakLor_15);
         function pop_PolygonBangunan_DesaPetir_16(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1566,6 +1924,18 @@
         bounds_group.addLayer(layer_PolygonBangunan_DesaPetir_16);
         map.addLayer(layer_PolygonBangunan_DesaPetir_16);
         function pop_Desa_Petir_17(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1610,10 +1980,12 @@
                         <td colspan="2">' + (feature.properties['CC_4'] !== null ? autolinker.link(String(feature.properties['CC_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Jml_Pnddk'] !== null ? autolinker.link(String(feature.properties['Jml_Pnddk']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Jml_Pnddk</th>\
+                        <td>' + (feature.properties['Jml_Pnddk'] !== null ? autolinker.link(String(feature.properties['Jml_Pnddk']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['Luas_Wil'] !== null ? autolinker.link(String(feature.properties['Luas_Wil']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">Luas_Wil</th>\
+                        <td>' + (feature.properties['Luas_Wil'] !== null ? autolinker.link(String(feature.properties['Luas_Wil']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -1653,6 +2025,18 @@
         bounds_group.addLayer(layer_Desa_Petir_17);
         map.addLayer(layer_Desa_Petir_17);
         function pop_JalanProvinsi_18(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['NamaJalan'] !== null ? autolinker.link(String(feature.properties['NamaJalan']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1702,6 +2086,18 @@
         bounds_group.addLayer(layer_JalanProvinsi_18);
         map.addLayer(layer_JalanProvinsi_18);
         function pop_JalanDesa_19(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['NamaJalan'] !== null ? autolinker.link(String(feature.properties['NamaJalan']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1751,6 +2147,18 @@
         bounds_group.addLayer(layer_JalanDesa_19);
         map.addLayer(layer_JalanDesa_19);
         function pop_JalanRW_20(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['NamaJalan'] !== null ? autolinker.link(String(feature.properties['NamaJalan']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1800,6 +2208,18 @@
         bounds_group.addLayer(layer_JalanRW_20);
         map.addLayer(layer_JalanRW_20);
         function pop_JalanRT_21(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['NamaJalan'] !== null ? autolinker.link(String(feature.properties['NamaJalan']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1849,6 +2269,18 @@
         bounds_group.addLayer(layer_JalanRT_21);
         map.addLayer(layer_JalanRT_21);
         function pop_Sungai_22(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['NamaSungai'] !== null ? autolinker.link(String(feature.properties['NamaSungai']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1888,6 +2320,18 @@
         bounds_group.addLayer(layer_Sungai_22);
         map.addLayer(layer_Sungai_22);
         function pop_PolygonDusun_23(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Nama'] !== null ? autolinker.link(String(feature.properties['Nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1967,6 +2411,18 @@
         bounds_group.addLayer(layer_PolygonDusun_23);
         map.addLayer(layer_PolygonDusun_23);
         function pop_PolygonRW_24(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Nama'] !== null ? autolinker.link(String(feature.properties['Nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -2061,6 +2517,18 @@
         bounds_group.addLayer(layer_PolygonRW_24);
         map.addLayer(layer_PolygonRW_24);
         function pop_PolygonRT_25(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Nama'] !== null ? autolinker.link(String(feature.properties['Nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -2380,6 +2848,18 @@
         bounds_group.addLayer(layer_PolygonRT_25);
         map.addLayer(layer_PolygonRT_25);
         function pop_PolygonLapangan_26(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Nama'] !== null ? autolinker.link(String(feature.properties['Nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -2444,6 +2924,18 @@
         bounds_group.addLayer(layer_PolygonLapangan_26);
         map.addLayer(layer_PolygonLapangan_26);
         function pop_PolygonPersawahan_27(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Nama'] !== null ? autolinker.link(String(feature.properties['Nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -2598,6 +3090,18 @@
         bounds_group.addLayer(layer_PolygonPersawahan_27);
         map.addLayer(layer_PolygonPersawahan_27);
         function pop_PolygonRumahWarga_28(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Nama'] !== null ? autolinker.link(String(feature.properties['Nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -3199,6 +3703,18 @@
         bounds_group.addLayer(layer_PolygonRumahWarga_28);
         map.addLayer(layer_PolygonRumahWarga_28);
         function pop_PolygonBangunanRekreasi_29(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Nama'] !== null ? autolinker.link(String(feature.properties['Nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -3244,6 +3760,18 @@
         bounds_group.addLayer(layer_PolygonBangunanRekreasi_29);
         map.addLayer(layer_PolygonBangunanRekreasi_29);
         function pop_PolygonBangunanPendidikan_30(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Nama'] !== null ? autolinker.link(String(feature.properties['Nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -3301,6 +3829,18 @@
         bounds_group.addLayer(layer_PolygonBangunanPendidikan_30);
         map.addLayer(layer_PolygonBangunanPendidikan_30);
         function pop_PolygonTPU_31(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['Nama'] !== null ? autolinker.link(String(feature.properties['Nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -3345,6 +3885,211 @@
         });
         bounds_group.addLayer(layer_PolygonTPU_31);
         map.addLayer(layer_PolygonTPU_31);
+        function pop_Merged_32(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Nama'] !== null ? autolinker.link(String(feature.properties['Nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Alamat'] !== null ? autolinker.link(String(feature.properties['Alamat']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['layer'] !== null ? autolinker.link(String(feature.properties['layer']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['path'] !== null ? autolinker.link(String(feature.properties['path']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Kategori'] !== null ? autolinker.link(String(feature.properties['Kategori']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Merged_32_0(feature) {
+            switch(String(feature.properties['Kategori'])) {
+                case 'TPU':
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: -0.07853985000000001,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+                case 'Rumah':
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: -0.07853985000000001,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+                case 'Pendidikan':
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: -0.07853985000000001,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+                case 'Pemerintahan':
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: -0.07853985000000001,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+                case 'Lapangan':
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: -0.07853985000000001,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+                case 'Kuliner':
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: -0.07853985000000001,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+                case 'Kesehatan':
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: -0.07853985000000001,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+                case 'Jasa':
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: -0.07853985000000001,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+                case 'Ibadah':
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: 0.0,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+                case 'Hiburan':
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: 0.0,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+                case 'Belanja':
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: 0.0,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+                default:
+                    return {
+                pane: 'pane_Merged_32',
+        rotationAngle: -0.07853985000000001,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/Merged_32.svg',
+            iconSize: [15.2, 15.2]
+        }),
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Merged_32');
+        map.getPane('pane_Merged_32').style.zIndex = 432;
+        map.getPane('pane_Merged_32').style['mix-blend-mode'] = 'normal';
+        var layer_Merged_32 = new L.geoJson(json_Merged_32, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Merged_32',
+            layerName: 'layer_Merged_32',
+            pane: 'pane_Merged_32',
+            onEachFeature: pop_Merged_32,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.marker(latlng, style_Merged_32_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_Merged_32);
+        map.addLayer(layer_Merged_32);
         map.on("zoomend", function(e) {
             if (map.getZoom() <= 19 && map.getZoom() >= 14) {
                 map.addLayer(layer_PolygonBangunan_DesaPetir_16);
@@ -3421,6 +4166,11 @@
             } else if (map.getZoom() > 19 || map.getZoom() < 14) {
                 map.removeLayer(layer_PolygonTPU_31);
             }
+            if (map.getZoom() <= 19 && map.getZoom() >= 16) {
+                map.addLayer(layer_Merged_32);
+            } else if (map.getZoom() > 19 || map.getZoom() < 16) {
+                map.removeLayer(layer_Merged_32);
+            }
         });
             if (map.getZoom() <= 19 && map.getZoom() >= 14) {
                 map.addLayer(layer_PolygonBangunan_DesaPetir_16);
@@ -3497,7 +4247,13 @@
             } else if (map.getZoom() > 19 || map.getZoom() < 14) {
                 map.removeLayer(layer_PolygonTPU_31);
             }
+            if (map.getZoom() <= 19 && map.getZoom() >= 16) {
+                map.addLayer(layer_Merged_32);
+            } else if (map.getZoom() > 19 || map.getZoom() < 16) {
+                map.removeLayer(layer_Merged_32);
+            }
         var overlaysTree = [
+            {label: 'Merged<br /><table><tr><td style="text-align: center;"><img src="legend/Merged_32_PointTPU0.png" /></td><td>Point TPU</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_32_PointRumah1.png" /></td><td>Point Rumah</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_32_PointPendidikan2.png" /></td><td>Point Pendidikan</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_32_PointPemerintahan3.png" /></td><td>Point Pemerintahan</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_32_PointLapangan4.png" /></td><td>Point Lapangan</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_32_PointKuliner5.png" /></td><td>Point Kuliner</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_32_PointKesehatan6.png" /></td><td>Point Kesehatan</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_32_PointJasa7.png" /></td><td>Point Jasa</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_32_PointIbadah8.png" /></td><td>Point Ibadah</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_32_PointHiburan9.png" /></td><td>Point Hiburan</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_32_PointBelanja10.png" /></td><td>Point Belanja</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_32_11.png" /></td><td></td></tr></table>', layer: layer_Merged_32},
             {label: '<img src="legend/PolygonTPU_31.png" /> Polygon TPU', layer: layer_PolygonTPU_31},
             {label: '<img src="legend/PolygonBangunanPendidikan_30.png" /> Polygon Bangunan Pendidikan', layer: layer_PolygonBangunanPendidikan_30},
             {label: '<img src="legend/PolygonBangunanRekreasi_29.png" /> Polygon Bangunan Rekreasi', layer: layer_PolygonBangunanRekreasi_29},
@@ -3521,14 +4277,14 @@
             {label: '<img src="legend/DesaSrowot_11.png" /> Desa Srowot', layer: layer_DesaSrowot_11},
             {label: '<img src="legend/DesaKalisograWetan_10.png" /> Desa Kalisogra Wetan', layer: layer_DesaKalisograWetan_10},
             {label: '<img src="legend/DesaSuro_9.png" /> Desa Suro', layer: layer_DesaSuro_9},
-            {label: '<img src="legend/DesaWlaharWetan_8.png" /> Desa Wlahar Wetan', layer: layer_DesaWlaharWetan_8},
-            {label: '<img src="legend/DesaPajerukan_7.png" /> Desa Pajerukan', layer: layer_DesaPajerukan_7},
-            {label: '<img src="legend/DesaKarangdadap_6.png" /> Desa Karangdadap', layer: layer_DesaKarangdadap_6},
-            {label: '<img src="legend/DesaKalibagor_5.png" /> Desa Kalibagor', layer: layer_DesaKalibagor_5},
-            {label: '<img src="legend/BangunanDesa_fix_4.png" /> BangunanDesa_fix', layer: layer_BangunanDesa_fix_4},
-            {label: '<img src="legend/JalanDesa_fix_3.png" /> JalanDesa_fix', layer: layer_JalanDesa_fix_3},
-            {label: '<img src="legend/PointDesa_fix_2.png" /> PointDesa_fix', layer: layer_PointDesa_fix_2},
-            {label: '<img src="legend/KecamatanKalibagor_1.png" /> Kecamatan Kalibagor', layer: layer_KecamatanKalibagor_1},
+            {label: 'Kecamatan_Kalibagor<br /><table><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_Kalibagor0.png" /></td><td>Kalibagor</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_KalicupakKidul1.png" /></td><td>Kalicupak Kidul</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_KalicupakLor2.png" /></td><td>Kalicupak Lor</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_Kaliori3.png" /></td><td>Kaliori</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_KalisograWetan4.png" /></td><td>Kalisogra Wetan</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_Karangdadap5.png" /></td><td>Karangdadap</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_Pajerukan6.png" /></td><td>Pajerukan</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_Pekaja7.png" /></td><td>Pekaja</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_Petir8.png" /></td><td>Petir</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_Srowot9.png" /></td><td>Srowot</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_Suro10.png" /></td><td>Suro</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_8_WlaharWetan11.png" /></td><td>Wlahar Wetan</td></tr></table>', layer: layer_Kecamatan_Kalibagor_8},
+            {label: '<img src="legend/DesaWlaharWetan_7.png" /> Desa Wlahar Wetan', layer: layer_DesaWlaharWetan_7},
+            {label: '<img src="legend/DesaPajerukan_6.png" /> Desa Pajerukan', layer: layer_DesaPajerukan_6},
+            {label: '<img src="legend/DesaKarangdadap_5.png" /> Desa Karangdadap', layer: layer_DesaKarangdadap_5},
+            {label: '<img src="legend/DesaKalibagor_4.png" /> Desa Kalibagor', layer: layer_DesaKalibagor_4},
+            {label: '<img src="legend/BangunanDesa_fix_3.png" /> BangunanDesa_fix', layer: layer_BangunanDesa_fix_3},
+            {label: '<img src="legend/JalanDesa_fix_2.png" /> JalanDesa_fix', layer: layer_JalanDesa_fix_2},
+            {label: '<img src="legend/PointDesa_fix_1.png" /> PointDesa_fix', layer: layer_PointDesa_fix_1},
             {label: "Google Maps", layer: layer_GoogleMaps_0},]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
@@ -3537,59 +4293,9 @@
             //openedSymbol: '&#8863; &#x1f5c1;',
             //collapseAll: 'Collapse all',
             //expandAll: 'Expand all',
-            collapsed: false, 
+            collapsed: true,
         });
         lay.addTo(map);
-		document.addEventListener("DOMContentLoaded", function() {
-            // set new Layers List height which considers toggle icon
-            function newLayersListHeight() {
-                var layerScrollbarElement = document.querySelector('.leaflet-control-layers-scrollbar');
-                if (layerScrollbarElement) {
-                    var layersListElement = document.querySelector('.leaflet-control-layers-list');
-                    var originalHeight = layersListElement.style.height 
-                        || window.getComputedStyle(layersListElement).height;
-                    var newHeight = parseFloat(originalHeight) - 50;
-                    layersListElement.style.height = newHeight + 'px';
-                }
-            }
-            var isLayersListExpanded = true;
-            var controlLayersElement = document.querySelector('.leaflet-control-layers');
-            var toggleLayerControl = document.querySelector('.leaflet-control-layers-toggle');
-            // toggle Collapsed/Expanded and apply new Layers List height
-            toggleLayerControl.addEventListener('click', function() {
-                if (isLayersListExpanded) {
-                    controlLayersElement.classList.remove('leaflet-control-layers-expanded');
-                } else {
-                    controlLayersElement.classList.add('leaflet-control-layers-expanded');
-                }
-                isLayersListExpanded = !isLayersListExpanded;
-                newLayersListHeight()
-            });	
-			// apply new Layers List height if toggle layerstree
-			if (controlLayersElement) {
-				controlLayersElement.addEventListener('click', function(event) {
-					var toggleLayerHeaderPointer = event.target.closest('.leaflet-layerstree-header-pointer span');
-					if (toggleLayerHeaderPointer) {
-						newLayersListHeight();
-					}
-				});
-			}
-            // Collapsed/Expanded at Start to apply new height
-            setTimeout(function() {
-                toggleLayerControl.click();
-            }, 10);
-            setTimeout(function() {
-                toggleLayerControl.click();
-            }, 10);
-            // Collapsed touch/small screen
-            var isSmallScreen = window.innerWidth < 650;
-            if (isSmallScreen) {
-                setTimeout(function() {
-                    controlLayersElement.classList.remove('leaflet-control-layers-expanded');
-                    isLayersListExpanded = !isLayersListExpanded;
-                }, 500);
-            }  
-        });       
         map.on("zoomend", function(){
 
                 if (map.hasLayer(layer_JalanProvinsi_18)) {
@@ -3693,19 +4399,6 @@
                 }
         });
         setBounds();
-        var i = 0;
-        layer_KecamatanKalibagor_1.eachLayer(function(layer) {
-            var context = {
-                feature: layer.feature,
-                variables: {}
-            };
-            layer.bindTooltip((layer.feature.properties['NAME_4'] !== null?String('<div style="color: #323232; font-size: 5pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAME_4']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_KecamatanKalibagor_1'});
-            labels.push(layer);
-            totalMarkers += 1;
-              layer.added = true;
-              addLabel(layer, i);
-              i++;
-        });
         var i = 0;
         layer_JalanProvinsi_18.eachLayer(function(layer) {
             var context = {
@@ -3823,6 +4516,19 @@
               addLabel(layer, i);
               i++;
         });
+        var i = 0;
+        layer_Merged_32.eachLayer(function(layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['Nama'] !== null?String('<div style="color: #ffffff; font-size: 7pt; font-family: \'Segoe UI\', sans-serif;">' + layer.feature.properties['Nama']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_Merged_32'});
+            labels.push(layer);
+            totalMarkers += 1;
+              layer.added = true;
+              addLabel(layer, i);
+              i++;
+        });
                 if (map.hasLayer(layer_JalanProvinsi_18)) {
                     if (map.getZoom() <= 14 && map.getZoom() >= 16) {
                         layer_JalanProvinsi_18.eachLayer(function (layer) {
@@ -3922,15 +4628,25 @@
                         });
                     }
                 }
-        resetLabels([layer_KecamatanKalibagor_1,layer_JalanProvinsi_18,layer_JalanDesa_19,layer_JalanRW_20,layer_JalanRT_21,layer_Sungai_22,layer_PolygonDusun_23,layer_PolygonRW_24,layer_PolygonRT_25,layer_PolygonLapangan_26,layer_PolygonPersawahan_27]);
+        map.addControl(new L.Control.Search({
+            layer: layer_Kecamatan_Kalibagor_8,
+            initial: false,
+            hideMarkerOnCollapse: true,
+            propertyName: 'NAME_4'}));
+        if (typeof url === 'undefined') {
+            document.getElementsByClassName('search-button')[0].className += ' fa fa-binoculars';
+        } else {
+            document.getElementsByClassName('search-button')[1].className += ' fa fa-binoculars';
+        }
+        resetLabels([layer_Kecamatan_Kalibagor_8,layer_JalanProvinsi_18,layer_JalanDesa_19,layer_JalanRW_20,layer_JalanRT_21,layer_Sungai_22,layer_PolygonDusun_23,layer_PolygonRW_24,layer_PolygonRT_25,layer_PolygonLapangan_26,layer_PolygonPersawahan_27,layer_Merged_32]);
         map.on("zoomend", function(){
-            resetLabels([layer_KecamatanKalibagor_1,layer_JalanProvinsi_18,layer_JalanDesa_19,layer_JalanRW_20,layer_JalanRT_21,layer_Sungai_22,layer_PolygonDusun_23,layer_PolygonRW_24,layer_PolygonRT_25,layer_PolygonLapangan_26,layer_PolygonPersawahan_27]);
+            resetLabels([layer_Kecamatan_Kalibagor_8,layer_JalanProvinsi_18,layer_JalanDesa_19,layer_JalanRW_20,layer_JalanRT_21,layer_Sungai_22,layer_PolygonDusun_23,layer_PolygonRW_24,layer_PolygonRT_25,layer_PolygonLapangan_26,layer_PolygonPersawahan_27,layer_Merged_32]);
         });
         map.on("layeradd", function(){
-            resetLabels([layer_KecamatanKalibagor_1,layer_JalanProvinsi_18,layer_JalanDesa_19,layer_JalanRW_20,layer_JalanRT_21,layer_Sungai_22,layer_PolygonDusun_23,layer_PolygonRW_24,layer_PolygonRT_25,layer_PolygonLapangan_26,layer_PolygonPersawahan_27]);
+            resetLabels([layer_Kecamatan_Kalibagor_8,layer_JalanProvinsi_18,layer_JalanDesa_19,layer_JalanRW_20,layer_JalanRT_21,layer_Sungai_22,layer_PolygonDusun_23,layer_PolygonRW_24,layer_PolygonRT_25,layer_PolygonLapangan_26,layer_PolygonPersawahan_27,layer_Merged_32]);
         });
         map.on("layerremove", function(){
-            resetLabels([layer_KecamatanKalibagor_1,layer_JalanProvinsi_18,layer_JalanDesa_19,layer_JalanRW_20,layer_JalanRT_21,layer_Sungai_22,layer_PolygonDusun_23,layer_PolygonRW_24,layer_PolygonRT_25,layer_PolygonLapangan_26,layer_PolygonPersawahan_27]);
+            resetLabels([layer_Kecamatan_Kalibagor_8,layer_JalanProvinsi_18,layer_JalanDesa_19,layer_JalanRW_20,layer_JalanRT_21,layer_Sungai_22,layer_PolygonDusun_23,layer_PolygonRW_24,layer_PolygonRT_25,layer_PolygonLapangan_26,layer_PolygonPersawahan_27,layer_Merged_32]);
         });
         </script>        
         <script src="./custom_code/custom.js"></script>
