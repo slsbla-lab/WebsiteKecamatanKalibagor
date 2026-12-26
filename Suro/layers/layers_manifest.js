@@ -1,0 +1,1 @@
+window.OGIS_LAYER_MANIFEST = {"version":1,"generator":"qgis2web","mapFormat":"leaflet","projectTitle":"project","nextPermalink":2,"layers":[{"qgisId":"Desa_Suro_3b3a7d9a_7ea1_4561_bbc6_ab48cc61733a","permalink":"001","dataHash":"sha256:decad4e8c161ccf530c642d6cdb97e4384de8d0b2983997e531305454feaf5e2","pbfHash":null,"pbfOptions":null,"outputKey":"DesaSuro_1"}]};
