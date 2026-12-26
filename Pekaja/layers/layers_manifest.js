@@ -1,0 +1,1 @@
+window.OGIS_LAYER_MANIFEST = {"version":1,"generator":"qgis2web","mapFormat":"leaflet","projectTitle":"project","nextPermalink":2,"layers":[{"qgisId":"Desa_Pekaja_edb23967_79d2_4ae0_9be1_6abd355c7c15","permalink":"001","dataHash":"sha256:e3f8bf9c632c5d26d7a77e35d5c2bf1dc5b6535ce1a13889e72113a020148792","pbfHash":null,"pbfOptions":null,"outputKey":"DesaPekaja_1"}]};
