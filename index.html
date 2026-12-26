@@ -70,9 +70,10 @@
         <script src="data/PolygonTPU_27.js"></script>
         <script src="data/Merged_28.js"></script>
         <script src="data/Kecamatan_Kalibagor_29.js"></script>
-        <script src="data/JalanDesa_fix_30.js"></script>
-        <script src="data/Point3Desa_fix_31.js"></script>
-        <script src="data/BangunanDesa_fix_32.js"></script>
+        <script src="data/Batas_Luar_30.js"></script>
+        <script src="data/JalanDesa_fix_31.js"></script>
+        <script src="data/Point3Desa_fix_32.js"></script>
+        <script src="data/BangunanDesa_fix_33.js"></script>
         <script>
         var highlightLayer;
         function highlightFeature(e) {
@@ -81,7 +82,7 @@
         }
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[-7.4917203149325395,109.27912954463041],[-7.469283962122425,109.33022323898435]]);
+        }).fitBounds([[-7.5280744281563425,109.24207322845345],[-7.4570081283674945,109.40391057479079]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -252,12 +253,14 @@
             return {
                 pane: 'pane_DesaKalibagor_1',
                 opacity: 1,
-                color: 'rgba(227,26,28,1.0)',
+                color: 'rgba(227,26,28,0.8)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 2.0, 
-                fillOpacity: 0,
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,127,0,0.4988235294117647)',
                 interactive: false,
             }
         }
@@ -343,12 +346,14 @@
             return {
                 pane: 'pane_DesaKarangdadap_2',
                 opacity: 1,
-                color: 'rgba(211,12,38,1.0)',
+                color: 'rgba(227,26,28,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 2.0, 
-                fillOpacity: 0,
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(31,15,180,0.6039215686274509)',
                 interactive: false,
             }
         }
@@ -438,8 +443,10 @@
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 2.0, 
-                fillOpacity: 0,
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(208,252,60,0.47843137254901963)',
                 interactive: false,
             }
         }
@@ -524,7 +531,12 @@
         function style_DesaWlaharWetan_4_0() {
             return {
                 pane: 'pane_DesaWlaharWetan_4',
-                stroke: false, 
+                opacity: 1,
+                color: 'rgba(227,26,28,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(166,206,227,1.0)',
@@ -619,7 +631,7 @@
             return {
                 pane: 'pane_DesaSuro_5',
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(227,26,28,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
@@ -712,14 +724,14 @@
             return {
                 pane: 'pane_DesaKalisograWetan_6',
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(227,26,28,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(204,179,178,1.0)',
+                fillColor: 'rgba(175,161,161,1.0)',
                 interactive: false,
             }
         }
@@ -805,11 +817,11 @@
             return {
                 pane: 'pane_DesaSrowot_7',
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(227,26,28,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 1.0, 
+                weight: 2.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(183,72,75,1.0)',
@@ -898,11 +910,11 @@
             return {
                 pane: 'pane_DesaPekaja_8',
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(227,26,28,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 1.0, 
+                weight: 2.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(229,182,54,1.0)',
@@ -990,7 +1002,12 @@
         function style_DesaKaliori_9_0() {
             return {
                 pane: 'pane_DesaKaliori_9',
-                stroke: false, 
+                opacity: 1,
+                color: 'rgba(227,26,28,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,166,184,1.0)',
@@ -1079,14 +1096,14 @@
             return {
                 pane: 'pane_DesaKalicupakKidul_10',
                 opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
+                color: 'rgba(227,26,28,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(253,191,111,1.0)',
+                fillColor: 'rgba(253,191,111,0.6862745098039216)',
                 interactive: false,
             }
         }
@@ -1171,10 +1188,15 @@
         function style_DesaKalicupakLor_11_0() {
             return {
                 pane: 'pane_DesaKalicupakLor_11',
-                stroke: false, 
+                opacity: 1,
+                color: 'rgba(227,26,28,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(111,253,231,1.0)',
+                fillColor: 'rgba(111,215,231,1.0)',
                 interactive: false,
             }
         }
@@ -1354,13 +1376,13 @@
                 pane: 'pane_Desa_Petir_13',
                 opacity: 1,
                 color: 'rgba(227,26,28,1.0)',
-                dashArray: '4.0,2.0',
+                dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 2.0, 
+                weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(190,178,151,0.0)',
+                fillColor: 'rgba(232,111,147,0.48627450980392156)',
                 interactive: false,
             }
         }
@@ -3494,164 +3516,12 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Kecamatan_Kalibagor_29_0(feature) {
-            switch(String(feature.properties['Desa'])) {
-                case 'Kalibagor':
-                    return {
+        function style_Kecamatan_Kalibagor_29_0() {
+            return {
                 pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(227,26,28,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
+                stroke: false, 
                 fillOpacity: 0,
                 interactive: true,
-            }
-                    break;
-                case 'Kalicupak Kidul':
-                    return {
-                pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(0,0,0,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-                    break;
-                case 'Kalicupak Lor':
-                    return {
-                pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(0,0,0,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-                    break;
-                case 'Kaliori':
-                    return {
-                pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(0,0,0,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-                    break;
-                case 'Kalisogra Wetan':
-                    return {
-                pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(0,0,0,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-                    break;
-                case 'Karangdadap':
-                    return {
-                pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(227,26,28,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-                    break;
-                case 'Pajerukan':
-                    return {
-                pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(227,26,28,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-                    break;
-                case 'Pekaja':
-                    return {
-                pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(0,0,0,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-                    break;
-                case 'Petir':
-                    return {
-                pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(227,26,28,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-                    break;
-                case 'Srowot':
-                    return {
-                pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(0,0,0,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-                    break;
-                case 'Suro':
-                    return {
-                pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(0,0,0,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-                    break;
-                case 'Wlahar Wetan':
-                    return {
-                pane: 'pane_Kecamatan_Kalibagor_29',
-                opacity: 1,
-                color: 'rgba(0,0,0,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fillOpacity: 0,
-                interactive: true,
-            }
-                    break;
             }
         }
         map.createPane('pane_Kecamatan_Kalibagor_29');
@@ -3668,7 +3538,107 @@
         });
         bounds_group.addLayer(layer_Kecamatan_Kalibagor_29);
         map.addLayer(layer_Kecamatan_Kalibagor_29);
-        function pop_JalanDesa_fix_30(feature, layer) {
+        function pop_Batas_Luar_30(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    if (typeof layer.closePopup == 'function') {
+                        layer.closePopup();
+                    } else {
+                        layer.eachLayer(function(feature){
+                            feature.closePopup()
+                        });
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['GID_4'] !== null ? autolinker.link(String(feature.properties['GID_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['GID_0'] !== null ? autolinker.link(String(feature.properties['GID_0']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Negara'] !== null ? autolinker.link(String(feature.properties['Negara']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['GID_1'] !== null ? autolinker.link(String(feature.properties['GID_1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Provinsi'] !== null ? autolinker.link(String(feature.properties['Provinsi']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['GID_2'] !== null ? autolinker.link(String(feature.properties['GID_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Kabupaten'] !== null ? autolinker.link(String(feature.properties['Kabupaten']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['GID_3'] !== null ? autolinker.link(String(feature.properties['GID_3']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Kecamatan'] !== null ? autolinker.link(String(feature.properties['Kecamatan']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Desa'] !== null ? autolinker.link(String(feature.properties['Desa']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['VARNAME_4'] !== null ? autolinker.link(String(feature.properties['VARNAME_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['TYPE_4'] !== null ? autolinker.link(String(feature.properties['TYPE_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ENGTYPE_4'] !== null ? autolinker.link(String(feature.properties['ENGTYPE_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['CC_4'] !== null ? autolinker.link(String(feature.properties['CC_4']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Jml_Penduduk'] !== null ? autolinker.link(String(feature.properties['Jml_Penduduk']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Luas_Wilayah'] !== null ? autolinker.link(String(feature.properties['Luas_Wilayah']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Batas_Luar_30_0() {
+            return {
+                pane: 'pane_Batas_Luar_30',
+                opacity: 1,
+                color: 'rgba(227,26,28,1.0)',
+                dashArray: '5.0,1.0',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fillOpacity: 0,
+                interactive: false,
+            }
+        }
+        map.createPane('pane_Batas_Luar_30');
+        map.getPane('pane_Batas_Luar_30').style.zIndex = 430;
+        map.getPane('pane_Batas_Luar_30').style['mix-blend-mode'] = 'normal';
+        var layer_Batas_Luar_30 = new L.geoJson(json_Batas_Luar_30, {
+            attribution: '',
+            interactive: false,
+            dataVar: 'json_Batas_Luar_30',
+            layerName: 'layer_Batas_Luar_30',
+            pane: 'pane_Batas_Luar_30',
+            onEachFeature: pop_Batas_Luar_30,
+            style: style_Batas_Luar_30_0,
+        });
+        bounds_group.addLayer(layer_Batas_Luar_30);
+        map.addLayer(layer_Batas_Luar_30);
+        function pop_JalanDesa_fix_31(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     if (typeof layer.closePopup == 'function') {
@@ -3762,11 +3732,11 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_JalanDesa_fix_30_0() {
+        function style_JalanDesa_fix_31_0() {
             return {
-                pane: 'pane_JalanDesa_fix_30',
+                pane: 'pane_JalanDesa_fix_31',
                 opacity: 1,
-                color: 'rgba(140,136,126,1.0)',
+                color: 'rgba(93,89,81,1.0)',
                 dashArray: '',
                 lineCap: 'round',
                 lineJoin: 'round',
@@ -3775,21 +3745,21 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_JalanDesa_fix_30');
-        map.getPane('pane_JalanDesa_fix_30').style.zIndex = 430;
-        map.getPane('pane_JalanDesa_fix_30').style['mix-blend-mode'] = 'normal';
-        var layer_JalanDesa_fix_30 = new L.geoJson(json_JalanDesa_fix_30, {
+        map.createPane('pane_JalanDesa_fix_31');
+        map.getPane('pane_JalanDesa_fix_31').style.zIndex = 431;
+        map.getPane('pane_JalanDesa_fix_31').style['mix-blend-mode'] = 'normal';
+        var layer_JalanDesa_fix_31 = new L.geoJson(json_JalanDesa_fix_31, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_JalanDesa_fix_30',
-            layerName: 'layer_JalanDesa_fix_30',
-            pane: 'pane_JalanDesa_fix_30',
-            onEachFeature: pop_JalanDesa_fix_30,
-            style: style_JalanDesa_fix_30_0,
+            dataVar: 'json_JalanDesa_fix_31',
+            layerName: 'layer_JalanDesa_fix_31',
+            pane: 'pane_JalanDesa_fix_31',
+            onEachFeature: pop_JalanDesa_fix_31,
+            style: style_JalanDesa_fix_31_0,
         });
-        bounds_group.addLayer(layer_JalanDesa_fix_30);
-        map.addLayer(layer_JalanDesa_fix_30);
-        function pop_Point3Desa_fix_31(feature, layer) {
+        bounds_group.addLayer(layer_JalanDesa_fix_31);
+        map.addLayer(layer_JalanDesa_fix_31);
+        function pop_Point3Desa_fix_32(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     if (typeof layer.closePopup == 'function') {
@@ -3814,9 +3784,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Point3Desa_fix_31_0() {
+        function style_Point3Desa_fix_32_0() {
             return {
-                pane: 'pane_Point3Desa_fix_31',
+                pane: 'pane_Point3Desa_fix_32',
                 radius: 4.0,
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
@@ -3830,27 +3800,27 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_Point3Desa_fix_31');
-        map.getPane('pane_Point3Desa_fix_31').style.zIndex = 431;
-        map.getPane('pane_Point3Desa_fix_31').style['mix-blend-mode'] = 'normal';
-        var layer_Point3Desa_fix_31 = new L.geoJson(json_Point3Desa_fix_31, {
+        map.createPane('pane_Point3Desa_fix_32');
+        map.getPane('pane_Point3Desa_fix_32').style.zIndex = 432;
+        map.getPane('pane_Point3Desa_fix_32').style['mix-blend-mode'] = 'normal';
+        var layer_Point3Desa_fix_32 = new L.geoJson(json_Point3Desa_fix_32, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Point3Desa_fix_31',
-            layerName: 'layer_Point3Desa_fix_31',
-            pane: 'pane_Point3Desa_fix_31',
-            onEachFeature: pop_Point3Desa_fix_31,
+            dataVar: 'json_Point3Desa_fix_32',
+            layerName: 'layer_Point3Desa_fix_32',
+            pane: 'pane_Point3Desa_fix_32',
+            onEachFeature: pop_Point3Desa_fix_32,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_Point3Desa_fix_31_0(feature));
+                return L.circleMarker(latlng, style_Point3Desa_fix_32_0(feature));
             },
         });
-        bounds_group.addLayer(layer_Point3Desa_fix_31);
-        map.addLayer(layer_Point3Desa_fix_31);
-        function pop_BangunanDesa_fix_32(feature, layer) {
+        bounds_group.addLayer(layer_Point3Desa_fix_32);
+        map.addLayer(layer_Point3Desa_fix_32);
+        function pop_BangunanDesa_fix_33(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     if (typeof layer.closePopup == 'function') {
@@ -3953,9 +3923,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_BangunanDesa_fix_32_0() {
+        function style_BangunanDesa_fix_33_0() {
             return {
-                pane: 'pane_BangunanDesa_fix_32',
+                pane: 'pane_BangunanDesa_fix_33',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -3968,25 +3938,85 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_BangunanDesa_fix_32');
-        map.getPane('pane_BangunanDesa_fix_32').style.zIndex = 432;
-        map.getPane('pane_BangunanDesa_fix_32').style['mix-blend-mode'] = 'normal';
-        var layer_BangunanDesa_fix_32 = new L.geoJson(json_BangunanDesa_fix_32, {
+        map.createPane('pane_BangunanDesa_fix_33');
+        map.getPane('pane_BangunanDesa_fix_33').style.zIndex = 433;
+        map.getPane('pane_BangunanDesa_fix_33').style['mix-blend-mode'] = 'normal';
+        var layer_BangunanDesa_fix_33 = new L.geoJson(json_BangunanDesa_fix_33, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_BangunanDesa_fix_32',
-            layerName: 'layer_BangunanDesa_fix_32',
-            pane: 'pane_BangunanDesa_fix_32',
-            onEachFeature: pop_BangunanDesa_fix_32,
-            style: style_BangunanDesa_fix_32_0,
+            dataVar: 'json_BangunanDesa_fix_33',
+            layerName: 'layer_BangunanDesa_fix_33',
+            pane: 'pane_BangunanDesa_fix_33',
+            onEachFeature: pop_BangunanDesa_fix_33,
+            style: style_BangunanDesa_fix_33_0,
         });
-        bounds_group.addLayer(layer_BangunanDesa_fix_32);
-        map.addLayer(layer_BangunanDesa_fix_32);
+        bounds_group.addLayer(layer_BangunanDesa_fix_33);
+        map.addLayer(layer_BangunanDesa_fix_33);
         map.on("zoomend", function(e) {
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKalibagor_1);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKalibagor_1);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKarangdadap_2);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKarangdadap_2);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaPajerukan_3);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaPajerukan_3);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaWlaharWetan_4);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaWlaharWetan_4);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaSuro_5);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaSuro_5);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKalisograWetan_6);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKalisograWetan_6);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaSrowot_7);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaSrowot_7);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaPekaja_8);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaPekaja_8);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKaliori_9);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKaliori_9);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKalicupakKidul_10);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKalicupakKidul_10);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKalicupakLor_11);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKalicupakLor_11);
+            }
             if (map.getZoom() <= 19 && map.getZoom() >= 14) {
                 map.addLayer(layer_PolygonBangunan_DesaPetir_12);
             } else if (map.getZoom() > 19 || map.getZoom() < 14) {
                 map.removeLayer(layer_PolygonBangunan_DesaPetir_12);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_Desa_Petir_13);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_Desa_Petir_13);
             }
             if (map.getZoom() <= 19 && map.getZoom() >= 14) {
                 map.addLayer(layer_JalanProvinsi_14);
@@ -4062,12 +4092,97 @@
                 map.addLayer(layer_Merged_28);
             } else if (map.getZoom() > 19 || map.getZoom() < 16) {
                 map.removeLayer(layer_Merged_28);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_Kecamatan_Kalibagor_29);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_Kecamatan_Kalibagor_29);
+            }
+            if (map.getZoom() <= 13 && map.getZoom() >= 8) {
+                map.addLayer(layer_Batas_Luar_30);
+            } else if (map.getZoom() > 13 || map.getZoom() < 8) {
+                map.removeLayer(layer_Batas_Luar_30);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 13) {
+                map.addLayer(layer_JalanDesa_fix_31);
+            } else if (map.getZoom() > 19 || map.getZoom() < 13) {
+                map.removeLayer(layer_JalanDesa_fix_31);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 13) {
+                map.addLayer(layer_Point3Desa_fix_32);
+            } else if (map.getZoom() > 19 || map.getZoom() < 13) {
+                map.removeLayer(layer_Point3Desa_fix_32);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 14) {
+                map.addLayer(layer_BangunanDesa_fix_33);
+            } else if (map.getZoom() > 19 || map.getZoom() < 14) {
+                map.removeLayer(layer_BangunanDesa_fix_33);
             }
         });
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKalibagor_1);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKalibagor_1);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKarangdadap_2);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKarangdadap_2);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaPajerukan_3);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaPajerukan_3);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaWlaharWetan_4);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaWlaharWetan_4);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaSuro_5);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaSuro_5);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKalisograWetan_6);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKalisograWetan_6);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaSrowot_7);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaSrowot_7);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaPekaja_8);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaPekaja_8);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKaliori_9);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKaliori_9);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKalicupakKidul_10);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKalicupakKidul_10);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_DesaKalicupakLor_11);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_DesaKalicupakLor_11);
+            }
             if (map.getZoom() <= 19 && map.getZoom() >= 14) {
                 map.addLayer(layer_PolygonBangunan_DesaPetir_12);
             } else if (map.getZoom() > 19 || map.getZoom() < 14) {
                 map.removeLayer(layer_PolygonBangunan_DesaPetir_12);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_Desa_Petir_13);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_Desa_Petir_13);
             }
             if (map.getZoom() <= 19 && map.getZoom() >= 14) {
                 map.addLayer(layer_JalanProvinsi_14);
@@ -4143,12 +4258,38 @@
                 map.addLayer(layer_Merged_28);
             } else if (map.getZoom() > 19 || map.getZoom() < 16) {
                 map.removeLayer(layer_Merged_28);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 12) {
+                map.addLayer(layer_Kecamatan_Kalibagor_29);
+            } else if (map.getZoom() > 19 || map.getZoom() < 12) {
+                map.removeLayer(layer_Kecamatan_Kalibagor_29);
+            }
+            if (map.getZoom() <= 13 && map.getZoom() >= 8) {
+                map.addLayer(layer_Batas_Luar_30);
+            } else if (map.getZoom() > 13 || map.getZoom() < 8) {
+                map.removeLayer(layer_Batas_Luar_30);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 13) {
+                map.addLayer(layer_JalanDesa_fix_31);
+            } else if (map.getZoom() > 19 || map.getZoom() < 13) {
+                map.removeLayer(layer_JalanDesa_fix_31);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 13) {
+                map.addLayer(layer_Point3Desa_fix_32);
+            } else if (map.getZoom() > 19 || map.getZoom() < 13) {
+                map.removeLayer(layer_Point3Desa_fix_32);
+            }
+            if (map.getZoom() <= 19 && map.getZoom() >= 14) {
+                map.addLayer(layer_BangunanDesa_fix_33);
+            } else if (map.getZoom() > 19 || map.getZoom() < 14) {
+                map.removeLayer(layer_BangunanDesa_fix_33);
             }
         var overlaysTree = [
-            {label: '<img src="legend/BangunanDesa_fix_32.png" /> BangunanDesa_fix', layer: layer_BangunanDesa_fix_32},
-            {label: '<img src="legend/Point3Desa_fix_31.png" /> Point3Desa_fix', layer: layer_Point3Desa_fix_31},
-            {label: '<img src="legend/JalanDesa_fix_30.png" /> JalanDesa_fix', layer: layer_JalanDesa_fix_30},
-            {label: 'Kecamatan_Kalibagor<br /><table><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_Kalibagor0.png" /></td><td>Kalibagor</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_KalicupakKidul1.png" /></td><td>Kalicupak Kidul</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_KalicupakLor2.png" /></td><td>Kalicupak Lor</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_Kaliori3.png" /></td><td>Kaliori</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_KalisograWetan4.png" /></td><td>Kalisogra Wetan</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_Karangdadap5.png" /></td><td>Karangdadap</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_Pajerukan6.png" /></td><td>Pajerukan</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_Pekaja7.png" /></td><td>Pekaja</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_Petir8.png" /></td><td>Petir</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_Srowot9.png" /></td><td>Srowot</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_Suro10.png" /></td><td>Suro</td></tr><tr><td style="text-align: center;"><img src="legend/Kecamatan_Kalibagor_29_WlaharWetan11.png" /></td><td>Wlahar Wetan</td></tr></table>', layer: layer_Kecamatan_Kalibagor_29},
+            {label: '<img src="legend/BangunanDesa_fix_33.png" /> BangunanDesa_fix', layer: layer_BangunanDesa_fix_33},
+            {label: '<img src="legend/Point3Desa_fix_32.png" /> Point3Desa_fix', layer: layer_Point3Desa_fix_32},
+            {label: '<img src="legend/JalanDesa_fix_31.png" /> JalanDesa_fix', layer: layer_JalanDesa_fix_31},
+            {label: '<img src="legend/Batas_Luar_30.png" /> Batas_Luar', layer: layer_Batas_Luar_30},
+            {label: '<img src="legend/Kecamatan_Kalibagor_29.png" /> Kecamatan_Kalibagor', layer: layer_Kecamatan_Kalibagor_29},
             {label: 'Merged<br /><table><tr><td style="text-align: center;"><img src="legend/Merged_28_PointTPU0.png" /></td><td>Point TPU</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_28_PointRumah1.png" /></td><td>Point Rumah</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_28_PointPendidikan2.png" /></td><td>Point Pendidikan</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_28_PointPemerintahan3.png" /></td><td>Point Pemerintahan</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_28_PointLapangan4.png" /></td><td>Point Lapangan</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_28_PointKuliner5.png" /></td><td>Point Kuliner</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_28_PointKesehatan6.png" /></td><td>Point Kesehatan</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_28_PointJasa7.png" /></td><td>Point Jasa</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_28_PointIbadah8.png" /></td><td>Point Ibadah</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_28_PointHiburan9.png" /></td><td>Point Hiburan</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_28_PointBelanja10.png" /></td><td>Point Belanja</td></tr><tr><td style="text-align: center;"><img src="legend/Merged_28_11.png" /></td><td></td></tr></table>', layer: layer_Merged_28},
             {label: '<img src="legend/PolygonTPU_27.png" /> Polygon TPU', layer: layer_PolygonTPU_27},
             {label: '<img src="legend/PolygonBangunanPendidikan_26.png" /> Polygon Bangunan Pendidikan', layer: layer_PolygonBangunanPendidikan_26},
@@ -4289,6 +4430,17 @@
                         });
                     }
                 }
+                if (map.hasLayer(layer_Batas_Luar_30)) {
+                    if (map.getZoom() <= 9 && map.getZoom() >= 12) {
+                        layer_Batas_Luar_30.eachLayer(function (layer) {
+                            layer.openTooltip();
+                        });
+                    } else {
+                        layer_Batas_Luar_30.eachLayer(function (layer) {
+                            layer.closeTooltip();
+                        });
+                    }
+                }
         });
         setBounds();
         var i = 0;
@@ -4421,6 +4573,32 @@
               addLabel(layer, i);
               i++;
         });
+        var i = 0;
+        layer_Kecamatan_Kalibagor_29.eachLayer(function(layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['Desa'] !== null?String('<div style="color: #323232; font-size: 7pt; font-weight: bold; font-family: \'Segoe UI\', sans-serif;">' + layer.feature.properties['Desa']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_Kecamatan_Kalibagor_29'});
+            labels.push(layer);
+            totalMarkers += 1;
+              layer.added = true;
+              addLabel(layer, i);
+              i++;
+        });
+        var i = 0;
+        layer_Batas_Luar_30.eachLayer(function(layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['Kecamatan'] !== null?String('<div style="color: #323232; font-size: 8pt; font-weight: bold; font-family: \'Segoe UI\', sans-serif;">' + layer.feature.properties['Kecamatan']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_Batas_Luar_30'});
+            labels.push(layer);
+            totalMarkers += 1;
+              layer.added = true;
+              addLabel(layer, i);
+              i++;
+        });
                 if (map.hasLayer(layer_JalanProvinsi_14)) {
                     if (map.getZoom() <= 14 && map.getZoom() >= 16) {
                         layer_JalanProvinsi_14.eachLayer(function (layer) {
@@ -4520,30 +4698,62 @@
                         });
                     }
                 }
-       map.addControl(new L.Control.Search({
-          layer: layer_Kecamatan_Kalibagor_29,
-          initial: false,
-          hideMarkerOnCollapse: true,
-          propertyName: 'Desa',
-          marker: {
-              icon: new L.Icon.Default(),
-              circle: false
-          }
-      }));
+                if (map.hasLayer(layer_Batas_Luar_30)) {
+                    if (map.getZoom() <= 9 && map.getZoom() >= 12) {
+                        layer_Batas_Luar_30.eachLayer(function (layer) {
+                            layer.openTooltip();
+                        });
+                    } else {
+                        layer_Batas_Luar_30.eachLayer(function (layer) {
+                            layer.closeTooltip();
+                        });
+                    }
+                }
+        map.addControl(new L.Control.Search({
+        layer: layer_Kecamatan_Kalibagor_29,
+        initial: false,
+        hideMarkerOnCollapse: true,
+        propertyName: 'Desa',
+        marker: {
+        icon: new L.Icon.Default()
+        }
+        }));
+        ;
+        var labelKalibagor = L.marker(layer_Kecamatan_Kalibagor_29.getBounds().getCenter(), {
+    interactive: false,
+    icon: L.divIcon({
+        className: 'label-kecamatan-kalibagor',
+        html: '<div style="font-weight:bold; font-size:9pt; color:#000; text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff; white-space:nowrap; text-align:center;">Kecamatan Kalibagor</div>',
+        iconSize: [140, 16],
+        iconAnchor: [70, 8]
+    })
+});
+
+function toggleLabelKalibagor() {
+    if (map.getZoom() >= 13) {
+        if (map.hasLayer(labelKalibagor)) map.removeLayer(labelKalibagor);
+    } else {
+        if (!map.hasLayer(labelKalibagor)) map.addLayer(labelKalibagor);
+    }
+}
+toggleLabelKalibagor();
+map.on('zoomend', toggleLabelKalibagor);
+
+
         if (typeof url === 'undefined') {
             document.getElementsByClassName('search-button')[0].className += ' fa fa-binoculars';
         } else {
             document.getElementsByClassName('search-button')[1].className += ' fa fa-binoculars';
         }
-        resetLabels([layer_JalanProvinsi_14,layer_JalanDesa_15,layer_JalanRW_16,layer_JalanRT_17,layer_Sungai_18,layer_PolygonDusun_19,layer_PolygonRW_20,layer_PolygonRT_21,layer_PolygonLapangan_22,layer_PolygonPersawahan_23,layer_Merged_28,layer_Kecamatan_Kalibagor_29]);
+        resetLabels([layer_JalanProvinsi_14,layer_JalanDesa_15,layer_JalanRW_16,layer_JalanRT_17,layer_Sungai_18,layer_PolygonDusun_19,layer_PolygonRW_20,layer_PolygonRT_21,layer_PolygonLapangan_22,layer_PolygonPersawahan_23,layer_Merged_28,layer_Kecamatan_Kalibagor_29,layer_Batas_Luar_30]);
         map.on("zoomend", function(){
-            resetLabels([layer_JalanProvinsi_14,layer_JalanDesa_15,layer_JalanRW_16,layer_JalanRT_17,layer_Sungai_18,layer_PolygonDusun_19,layer_PolygonRW_20,layer_PolygonRT_21,layer_PolygonLapangan_22,layer_PolygonPersawahan_23,layer_Merged_28,layer_Kecamatan_Kalibagor_29]);
+            resetLabels([layer_JalanProvinsi_14,layer_JalanDesa_15,layer_JalanRW_16,layer_JalanRT_17,layer_Sungai_18,layer_PolygonDusun_19,layer_PolygonRW_20,layer_PolygonRT_21,layer_PolygonLapangan_22,layer_PolygonPersawahan_23,layer_Merged_28,layer_Kecamatan_Kalibagor_29,layer_Batas_Luar_30]);
         });
         map.on("layeradd", function(){
-            resetLabels([layer_JalanProvinsi_14,layer_JalanDesa_15,layer_JalanRW_16,layer_JalanRT_17,layer_Sungai_18,layer_PolygonDusun_19,layer_PolygonRW_20,layer_PolygonRT_21,layer_PolygonLapangan_22,layer_PolygonPersawahan_23,layer_Merged_28,layer_Kecamatan_Kalibagor_29]);
+            resetLabels([layer_JalanProvinsi_14,layer_JalanDesa_15,layer_JalanRW_16,layer_JalanRT_17,layer_Sungai_18,layer_PolygonDusun_19,layer_PolygonRW_20,layer_PolygonRT_21,layer_PolygonLapangan_22,layer_PolygonPersawahan_23,layer_Merged_28,layer_Kecamatan_Kalibagor_29,layer_Batas_Luar_30]);
         });
         map.on("layerremove", function(){
-            resetLabels([layer_JalanProvinsi_14,layer_JalanDesa_15,layer_JalanRW_16,layer_JalanRT_17,layer_Sungai_18,layer_PolygonDusun_19,layer_PolygonRW_20,layer_PolygonRT_21,layer_PolygonLapangan_22,layer_PolygonPersawahan_23,layer_Merged_28,layer_Kecamatan_Kalibagor_29]);
+            resetLabels([layer_JalanProvinsi_14,layer_JalanDesa_15,layer_JalanRW_16,layer_JalanRT_17,layer_Sungai_18,layer_PolygonDusun_19,layer_PolygonRW_20,layer_PolygonRT_21,layer_PolygonLapangan_22,layer_PolygonPersawahan_23,layer_Merged_28,layer_Kecamatan_Kalibagor_29,layer_Batas_Luar_30]);
         });
         </script>        
         <script src="./custom_code/custom.js"></script>
