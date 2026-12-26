@@ -1,0 +1,1 @@
+window.OGIS_LAYER_MANIFEST = {"version":1,"generator":"qgis2web","mapFormat":"leaflet","projectTitle":"project","nextPermalink":2,"layers":[{"qgisId":"Desa_Wlahar_Wetan_6d6f5de5_62ef_4772_a36d_2daa9afe6410","permalink":"001","dataHash":"sha256:310267b6e15a944bd839923c06c8bbdc93c0ac5fb8c9034d852fbdf7f84f37bd","pbfHash":null,"pbfOptions":null,"outputKey":"DesaWlaharWetan_1"}]};
