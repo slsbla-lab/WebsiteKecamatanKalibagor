@@ -1,0 +1,1 @@
+window.OGIS_LAYER_MANIFEST = {"version":1,"generator":"qgis2web","mapFormat":"leaflet","projectTitle":"project","nextPermalink":2,"layers":[{"qgisId":"Desa_Kalicupak_Lor_cc4be4dd_2199_4d92_9ff7_fc976cbd20c0","permalink":"001","dataHash":"sha256:5dc9e121923dee19494d5f4c17a4807927cc113e3ff3c8c95cbbab14ce3a4b11","pbfHash":null,"pbfOptions":null,"outputKey":"DesaKalicupakLor_1"}]};
