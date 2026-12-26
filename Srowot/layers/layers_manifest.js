@@ -1,0 +1,1 @@
+window.OGIS_LAYER_MANIFEST = {"version":1,"generator":"qgis2web","mapFormat":"leaflet","projectTitle":"project","nextPermalink":2,"layers":[{"qgisId":"Desa_Srowot_bb5c4090_f4e4_4095_9af0_151bbd960742","permalink":"001","dataHash":"sha256:c938d01300fbdd9046e35d7a5e668203642f2a5e25807b09ab82d2fbbc21cb2a","pbfHash":null,"pbfOptions":null,"outputKey":"DesaSrowot_1"}]};
