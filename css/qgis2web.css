@@ -201,7 +201,7 @@
         .leaflet-control-layers-expanded .leaflet-control-layers-toggle {
             display: none;
         }
-        .css_PolygonDusun_19 {
+        .css_PolygonDusun_7 {
             pointer-events: none!important;
             text-shadow: -1px -1px 0 #000000,
                 -1px 0px 0 #000000,
@@ -212,7 +212,7 @@
                 1px 0px 0 #000000,
                 1px 1px 0 #000000;
         }
-        .css_PolygonRT_21 {
+        .css_PolygonRT_9 {
             pointer-events: none!important;
             text-shadow: -1px -1px 0 #000000,
                 -1px 0px 0 #000000,
@@ -223,7 +223,7 @@
                 1px 0px 0 #000000,
                 1px 1px 0 #000000;
         }
-        .css_PolygonPersawahan_23 {
+        .css_PolygonPersawahan_11 {
             pointer-events: none!important;
             text-shadow: -1px -1px 0 #000000,
                 -1px 0px 0 #000000,
@@ -234,7 +234,7 @@
                 1px 0px 0 #000000,
                 1px 1px 0 #000000;
         }
-        .css_Merged_28 {
+        .css_Merged_16 {
             pointer-events: none!important;
             text-shadow: -1px -1px 0 #000000,
                 -1px 0px 0 #000000,
@@ -244,58 +244,4 @@
                 1px -1px 0 #000000,
                 1px 0px 0 #000000,
                 1px 1px 0 #000000;
-        }
-        .css_Kecamatan_Kalibagor_29 {
-            pointer-events: none!important;
-            text-shadow: -2px -2px 0 #fafafa,
-                -2px -1px 0 #fafafa,
-                -2px 0px 0 #fafafa,
-                -2px 1px 0 #fafafa,
-                -2px 2px 0 #fafafa,
-                -1px -2px 0 #fafafa,
-                -1px -1px 0 #fafafa,
-                -1px 0px 0 #fafafa,
-                -1px 1px 0 #fafafa,
-                -1px 2px 0 #fafafa,
-                0px -2px 0 #fafafa,
-                0px -1px 0 #fafafa,
-                0px 1px 0 #fafafa,
-                0px 2px 0 #fafafa,
-                1px -2px 0 #fafafa,
-                1px -1px 0 #fafafa,
-                1px 0px 0 #fafafa,
-                1px 1px 0 #fafafa,
-                1px 2px 0 #fafafa,
-                2px -2px 0 #fafafa,
-                2px -1px 0 #fafafa,
-                2px 0px 0 #fafafa,
-                2px 1px 0 #fafafa,
-                2px 2px 0 #fafafa;
-        }
-        .css_Batas_Luar_30 {
-            pointer-events: none!important;
-            text-shadow: -2px -2px 0 #fafafa,
-                -2px -1px 0 #fafafa,
-                -2px 0px 0 #fafafa,
-                -2px 1px 0 #fafafa,
-                -2px 2px 0 #fafafa,
-                -1px -2px 0 #fafafa,
-                -1px -1px 0 #fafafa,
-                -1px 0px 0 #fafafa,
-                -1px 1px 0 #fafafa,
-                -1px 2px 0 #fafafa,
-                0px -2px 0 #fafafa,
-                0px -1px 0 #fafafa,
-                0px 1px 0 #fafafa,
-                0px 2px 0 #fafafa,
-                1px -2px 0 #fafafa,
-                1px -1px 0 #fafafa,
-                1px 0px 0 #fafafa,
-                1px 1px 0 #fafafa,
-                1px 2px 0 #fafafa,
-                2px -2px 0 #fafafa,
-                2px -1px 0 #fafafa,
-                2px 0px 0 #fafafa,
-                2px 1px 0 #fafafa,
-                2px 2px 0 #fafafa;
         }
