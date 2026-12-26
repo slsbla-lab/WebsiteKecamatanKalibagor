@@ -1,0 +1,1 @@
+window.OGIS_LAYER_MANIFEST = {"version":1,"generator":"qgis2web","mapFormat":"leaflet","projectTitle":"project","nextPermalink":2,"layers":[{"qgisId":"Desa_Kaliori_390f8e23_146b_4c9f_8634_7c9080bf6c83","permalink":"001","dataHash":"sha256:dba0c16fdfbf225aaffb5678ce0c2c7d5bff7607d9ff8ddae2812b4f3a285b96","pbfHash":null,"pbfOptions":null,"outputKey":"DesaKaliori_1"}]};
