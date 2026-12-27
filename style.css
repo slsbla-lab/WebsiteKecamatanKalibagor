@@ -1,0 +1,686 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f0f4f8;
+    background-image: radial-gradient(circle at 10% 10%, rgba(26, 73, 113, 0.08) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 40%);
+    color: #1e293b;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+p.justify,
+.panel-card p {
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+/* Navbar Modern (Biru Gelap Navy) */
+header {
+    background: rgba(15, 41, 66, 0.97);
+    backdrop-filter: blur(10px);
+    padding: 14px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(15, 41, 66, 0.22);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.brand-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #0f2942;
+    font-weight: 900;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-text h2 {
+    font-size: 1.1rem;
+    letter-spacing: 0.6px;
+    line-height: 1.1;
+}
+
+.brand-text span {
+    font-size: 0.72rem;
+    color: #bae6fd;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 8px 16px;
+    color: #f0f9ff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    transition: 0.25s;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fde68a;
+}
+
+/* Dropdown Peta Desa */
+.dropdown {
+    padding-bottom: 6px;
+    margin-bottom: -6px;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #ffffff;
+    min-width: 220px;
+    max-height: 340px;
+    overflow-y: auto;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    border: 1px solid #cbd5e1;
+    z-index: 1005;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown.open .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 11px 18px;
+    color: #0f2942;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-bottom: 1px solid #f1f5f9;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a:hover {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding-left: 22px;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, rgba(15, 41, 66, 0.50), rgba(26, 73, 113, 0.40)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+    color: white;
+    padding: 100px 5% 110px;
+    text-align: center;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(251, 191, 36, 0.25);
+    border: 1px solid rgba(251, 191, 36, 0.65);
+    color: #fde68a;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.15;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    color: #f8fafc;
+    font-size: 1.05rem;
+    text-align: center !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-gold {
+    background: #f59e0b;
+    color: #0f2942;
+    padding: 12px 26px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: 0.25s;
+}
+
+.btn-gold:hover {
+    background: #fbbf24;
+    transform: translateY(-2px);
+}
+
+.btn-glass {
+    background: rgba(15, 41, 66, 0.40);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    color: white;
+    padding: 12px 26px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.25s;
+    backdrop-filter: blur(4px);
+}
+
+.btn-glass:hover {
+    background: white;
+    color: #0f2942;
+}
+
+/* Floating Statistik Penduduk */
+.stats-strip {
+    max-width: 1120px;
+    margin: -45px auto 35px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.strip-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 12px 28px rgba(15, 41, 66, 0.08);
+    border-top: 4px solid #1a4971;
+    text-align: center;
+}
+
+.strip-card.gold {
+    border-top-color: #f59e0b;
+}
+
+.strip-card .num {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #0f2942;
+    line-height: 1.2;
+}
+
+.strip-card .label {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+/* Container & Section Cards */
+.container {
+    max-width: 1120px;
+    margin: 36px auto;
+    padding: 0 20px;
+}
+
+.panel-card {
+    background: white;
+    border-radius: 20px;
+    padding: 34px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.section-header {
+    margin-bottom: 20px;
+}
+
+.section-header .eyebrow {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #1a4971;
+    font-weight: 800;
+}
+
+.section-header h2 {
+    font-size: 1.75rem;
+    color: #0f2942;
+    font-weight: 800;
+}
+
+/* Profil & Camat */
+.profil-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+.camat-card {
+    background: linear-gradient(160deg, #0f2942, #1a4971);
+    color: white;
+    border-radius: 16px;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.camat-monogram {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: rgba(251, 191, 36, 0.18);
+    border: 2px solid #fbbf24;
+    color: #fde68a;
+    font-size: 1.7rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.camat-card .role {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #bae6fd;
+    margin-bottom: 6px;
+}
+
+.camat-card h3 {
+    font-size: 1.15rem;
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+
+.camat-card .sub {
+    font-size: 0.82rem;
+    color: #e0f2fe;
+    text-align: center !important;
+}
+
+.info-note {
+    background: #f0f9ff;
+    border-left: 4px solid #1a4971;
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    margin-top: 16px;
+    font-size: 0.92rem;
+    text-align: justify;
+}
+
+/* Filter & Tombol Tampilkan Desa (Besar & Rapi) */
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #f0f9ff;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    border: 1px solid #cbd5e1;
+}
+
+.filter-row select {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #94a3b8;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0f2942;
+    background: white;
+    min-width: 220px;
+}
+
+.btn-emerald,
+.btn-primary {
+    background: #1a4971;
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-emerald:hover,
+.btn-primary:hover {
+    background: #0f2942;
+}
+
+.desa-split {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.map-box {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 360px;
+    border: none;
+    display: block;
+}
+
+.mini-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.mini-stat {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.mini-stat span {
+    font-size: 0.78rem;
+    color: #64748b;
+    display: block;
+}
+
+.mini-stat strong {
+    font-size: 1rem;
+    color: #0f2942;
+}
+
+/* Grid Layanan */
+.layanan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 14px;
+}
+
+.layanan-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #0f2942;
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.layanan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(15, 41, 66, 0.12);
+}
+
+.layanan-icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.layanan-card h3 {
+    color: #0f2942;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.layanan-card p {
+    color: #475569;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+/* Grid Berita (Rata Kanan-Kiri) */
+.berita-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 14px;
+}
+
+.berita-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(15, 41, 66, 0.05);
+}
+
+.berita-badge {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.berita-card h3 {
+    color: #0f2942;
+    font-size: 1.02rem;
+    margin-bottom: 8px;
+}
+
+.berita-card p {
+    color: #475569;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+/* Kotak 5 Kring Rapi */
+.kring-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.kring-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #1a4971;
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+
+.kring-card h4 {
+    color: #0f2942;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+.kring-card ul {
+    margin-left: 18px;
+    font-size: 0.92rem;
+    color: #334155;
+}
+
+/* Tabel Statistik 12 Desa Rapi */
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 16px;
+}
+
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 680px;
+}
+
+table.data-table th,
+table.data-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+table.data-table th {
+    background: #0f2942;
+    color: white;
+    font-weight: 700;
+}
+
+table.data-table tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+table.data-table tr.total-row {
+    background: #e0f2fe;
+    font-weight: 800;
+    color: #0f2942;
+}
+
+/* Batas Wilayah */
+.batas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.batas-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #1a4971;
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: justify;
+}
+
+.batas-box strong {
+    color: #0f2942;
+}
+
+/* Footer */
+footer {
+    background: #0f2942;
+    color: #e0f2fe;
+    margin-top: 60px;
+    padding: 40px 5% 24px;
+}
+
+.footer-grid {
+    max-width: 1120px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 30px;
+}
+
+footer h4 {
+    color: #fde68a;
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+footer p {
+    text-align: left !important;
+}
+
+footer a {
+    color: #f0f9ff;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+}
+
+footer a:hover {
+    color: #fbbf24;
+}
+
+.footer-bottom {
+    max-width: 1120px;
+    margin: 28px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    font-size: 0.85rem;
+    color: #bae6fd;
+}
+
+@media (max-width: 860px) {
+    .stats-strip,
+    .profil-grid,
+    .desa-split,
+    .batas-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+}

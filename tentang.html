@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang - WebGIS Kecamatan Kalibagor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html" class="brand-box">
+            <div class="brand-badge">K</div>
+            <div class="brand-text">
+                <h2>KALIBAGOR</h2>
+                <span>Portal WebGIS Kecamatan</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Beranda</a></li>
+            <li class="dropdown" id="dropdownDesa">
+                <button type="button" class="nav-link" onclick="toggleDropdown(event)">Peta Desa ▾</button>
+                <div class="dropdown-menu">
+                    <a href="index.html#bagian-desa">Petir (53191)</a>
+                    <a href="index.html#bagian-desa">Kalibagor (53191)</a>
+                    <a href="index.html#bagian-desa">Pajerukan (53191)</a>
+                    <a href="index.html#bagian-desa">Karangdadap (53191)</a>
+                </div>
+            </li>
+            <li><a href="index.html#peta-kecamatan" class="nav-link">Peta Kecamatan</a></li>
+            <li><a href="tentang.html" class="nav-link active">Tentang</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="panel-card">
+        <div class="section-header">
+            <span class="eyebrow">Profil Portal</span>
+            <h2>Tentang WebGIS Kecamatan Kalibagor</h2>
+        </div>
+        <p>Portal <strong>WebGIS Kecamatan Kalibagor</strong> dibangun sebagai media informasi terpadu yang memadukan profil kewilayahan, statistik kependudukan, serta pemetaan digital interaktif berbasis Sistem Informasi Geografis. Kehadiran portal ini bertujuan memudahkan masyarakat, perangkat desa, maupun akademisi dalam mengenal karakteristik geografis dan batas administrasi 12 desa di Kecamatan Kalibagor secara visual dan mudah diakses melalui peramban web.</p>
+        <p style="margin-top: 10px;">Secara administratif, Kecamatan Kalibagor dipimpin oleh <strong>Drs. Leonalto Adi Sasmita, M.Si.</strong> dan terletak di wilayah Kabupaten Banyumas, Provinsi Jawa Tengah. Melalui integrasi data spasial dari QGIS dan basis data PostgreSQL/PostGIS, setiap lapisan informasi mulai dari titik fasilitas umum, jaringan jalan, batas poligon desa, hingga kawasan permukiman dapat ditampilkan secara bertahap sesuai tingkat perbesaran (<em>zoom in/zoom out</em>).</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="panel-card">
+        <div class="section-header">
+            <span class="eyebrow">Pembagian Wilayah</span>
+            <h2>12 Desa Berdasarkan 5 Kring</h2>
+        </div>
+        <p>Untuk mempermudah koordinasi pelayanan dan pemerataan pembangunan, 12 desa di Kecamatan Kalibagor dikelompokkan ke dalam lima kring wilayah sebagai berikut:</p>
+        <div class="kring-grid">
+            <div class="kring-card">
+                <h4>Kring Utara</h4>
+                <ul>
+                    <li>Desa Kalisogra Wetan</li>
+                    <li>Desa Kalicupak Lor</li>
+                    <li>Desa Kalicupak Kidul</li>
+                    <li>Desa Petir</li>
+                </ul>
+            </div>
+            <div class="kring-card">
+                <h4>Kring Tengah</h4>
+                <ul>
+                    <li>Desa Pajerukan</li>
+                    <li>Desa Kalibagor</li>
+                </ul>
+            </div>
+            <div class="kring-card">
+                <h4>Kring Barat</h4>
+                <ul>
+                    <li>Desa Karangdadap</li>
+                    <li>Desa Pekaja</li>
+                </ul>
+            </div>
+            <div class="kring-card">
+                <h4>Kring Timur</h4>
+                <ul>
+                    <li>Desa Suro</li>
+                    <li>Desa Srowot</li>
+                </ul>
+            </div>
+            <div class="kring-card">
+                <h4>Kring Selatan</h4>
+                <ul>
+                    <li>Desa Kaliori</li>
+                    <li>Desa Wlahar Wetan</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="panel-card">
+        <div class="section-header">
+            <span class="eyebrow">Data Kependudukan</span>
+            <h2>Jumlah Penduduk &amp; Luas Wilayah Per Desa</h2>
+        </div>
+        <p>Berikut rincian jumlah penduduk berdasarkan jenis kelamin serta estimasi luas wilayah masing-masing desa di Kecamatan Kalibagor:</p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Desa</th>
+                        <th>Laki-Laki (Jiwa)</th>
+                        <th>Perempuan (Jiwa)</th>
+                        <th>Total Penduduk (Jiwa)</th>
+                        <th>Luas Wilayah (km²)</th>
+                        <th>Luas Wilayah (Ha)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Srowot</td><td>2.273</td><td>2.177</td><td>4.450</td><td>~3,19</td><td>319,10</td></tr>
+                    <tr><td>2</td><td>Suro</td><td>2.442</td><td>2.310</td><td>4.752</td><td>~5,32</td><td>532,00</td></tr>
+                    <tr><td>3</td><td>Kaliori</td><td>5.487</td><td>5.320</td><td>10.807</td><td>~7,58*</td><td>758,00*</td></tr>
+                    <tr><td>4</td><td>Wlahar Wetan</td><td>1.948</td><td>1.819</td><td>3.767</td><td>~3,84</td><td>384,29</td></tr>
+                    <tr><td>5</td><td>Pekaja</td><td>3.236</td><td>3.026</td><td>6.262</td><td>~3,27</td><td>326,95</td></tr>
+                    <tr><td>6</td><td>Karangdadap</td><td>2.607</td><td>2.626</td><td>5.233</td><td>Belum tersedia</td><td>Belum tersedia</td></tr>
+                    <tr><td>7</td><td>Kalibagor</td><td>4.595</td><td>4.660</td><td>9.255</td><td>~2,93</td><td>292,68</td></tr>
+                    <tr><td>8</td><td>Pajerukan</td><td>3.367</td><td>3.287</td><td>6.654</td><td>Belum tersedia</td><td>Belum tersedia</td></tr>
+                    <tr><td>9</td><td>Petir</td><td>1.840</td><td>1.782</td><td>3.622</td><td>~1,56</td><td>155,93</td></tr>
+                    <tr><td>10</td><td>Kalicupak Kidul</td><td>1.077</td><td>1.045</td><td>2.122</td><td>Belum tersedia</td><td>Belum tersedia</td></tr>
+                    <tr><td>11</td><td>Kalicupak Lor</td><td>751</td><td>707</td><td>1.458</td><td>~1,18</td><td>118,35</td></tr>
+                    <tr><td>12</td><td>Kalisogra Wetan</td><td>516</td><td>496</td><td>1.012</td><td>~0,54</td><td>54,00</td></tr>
+                    <tr class="total-row">
+                        <td colspan="2">Total Kecamatan Kalibagor</td>
+                        <td>30.139</td>
+                        <td>29.255</td>
+                        <td>59.394</td>
+                        <td>35,73 – 40,66</td>
+                        <td>3.573 – 4.066</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="font-size: 0.85rem; color: #64748b; margin-top: 12px;"><em>Catatan: Data total BPS Kabupaten Banyumas (rilis/pembaruan 2025–2026) mencatat 60.341 jiwa (30.712 laki-laki dan 30.553 perempuan).</em></p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="panel-card">
+        <div class="section-header">
+            <span class="eyebrow">Arsitektur &amp; Tim</span>
+            <h2>Teknologi yang Digunakan</h2>
+        </div>
+        <div class="batas-grid">
+            <div class="batas-box"><strong>Pemetaan Spasial:</strong> QGIS &amp; plugin qgis2web (Leaflet)</div>
+            <div class="batas-box"><strong>Basis Data Spasial:</strong> PostgreSQL &amp; PostGIS (Port 8181)</div>
+            <div class="batas-box"><strong>Antarmuka Web:</strong> HTML5, CSS3, dan JavaScript</div>
+            <div class="batas-box"><strong>Pengembang:</strong> Salsabila Khoirunnisa (SI — Universitas Amikom Purwokerto)</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>Kecamatan Kalibagor</h4>
+            <p>Jl. Raya Kalibagor, Kecamatan Kalibagor, Kabupaten Banyumas, Jawa Tengah 53191.</p>
+        </div>
+        <div>
+            <h4>Navigasi</h4>
+            <a href="index.html">Beranda</a>
+            <a href="index.html#bagian-desa">Peta Desa</a>
+            <a href="index.html#peta-kecamatan">Peta Kecamatan</a>
+            <a href="tentang.html">Tentang</a>
+        </div>
+        <div>
+            <h4>Pengembang</h4>
+            <p>Salsabila Khoirunnisa<br>Sistem Informasi — Universitas Amikom Purwokerto</p>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 WebGIS Kecamatan Kalibagor • Kabupaten Banyumas</div>
+</footer>
+
+<script>
+    function toggleDropdown(event) {
+        event.stopPropagation();
+        document.getElementById("dropdownDesa").classList.toggle("open");
+    }
+
+    document.addEventListener("click", function () {
+        document.getElementById("dropdownDesa").classList.remove("open");
+    });
+</script>
+
+</body>
+</html>
