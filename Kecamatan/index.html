@@ -4573,13 +4573,13 @@
               addLabel(layer, i);
               i++;
         });
-        var i = 0;
+                var i = 0;
         layer_Kecamatan_Kalibagor_29.eachLayer(function(layer) {
             var context = {
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['Desa'] !== null?String('<div style="color: #323232; font-size: 7pt; font-weight: bold; font-family: \'Segoe UI\', sans-serif;">' + layer.feature.properties['Desa']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_Kecamatan_Kalibagor_29'});
+            layer.bindTooltip((layer.feature.properties['Desa'] !== null?String('<div style="color: #323232; font-size: 5.5pt; font-weight: bold; font-family: \'Segoe UI\', sans-serif;">' + layer.feature.properties['Desa']).replace(/\\n/g, '<br>') + '</div>':''), {permanent: true, direction: 'center', offset: [0, 0], className: 'css_Kecamatan_Kalibagor_29'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
